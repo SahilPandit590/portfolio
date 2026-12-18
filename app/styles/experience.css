@@ -1,0 +1,233 @@
+/* The experience map and flight-stop states. */
+
+.experience {
+  --flight-ink: #2b1810;
+  --flight-muted: #6e4e3d;
+  --flight-blue: #a45b33;
+  --flight-accent: var(--accent);
+  max-width: 1240px;
+  padding-block: clamp(64px, 8vw, 115px);
+}
+
+.experience h2 .heading-accent { color: var(--flight-accent); }
+
+.experience-map {
+  --route-gap: clamp(36px, 6vw, 78px);
+  position: relative;
+  margin-top: clamp(22px, 3.5vw, 54px);
+}
+
+.experience-map-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.experience-track, .experience-trace {
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-dasharray: .01 10;
+}
+
+.experience-track { stroke: #a8765380; }
+.experience-trace { visibility: hidden; stroke: var(--flight-accent); }
+.experience-route-reveal { stroke: white; stroke-width: 10px; stroke-linecap: round; }
+.experience-map[data-flight-motion] .experience-trace { visibility: visible; }
+
+.experience-plane {
+  position: absolute;
+  top: 0;
+  left: 65%;
+  width: 0;
+  height: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.experience-map[data-flight-motion] .experience-plane { left: 0; }
+.experience-plane svg {
+  width: clamp(27px, 3vw, 38px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  stroke: var(--flight-ink);
+  stroke-width: 1.4;
+  filter: drop-shadow(0 2px 2px #361c1030);
+}
+
+.experience-stops {
+  display: grid;
+  grid-auto-rows: minmax(clamp(375px, 36vw, 455px), 1fr);
+  padding: 0;
+  list-style: none;
+}
+
+.experience-stop {
+  --waypoint-x: calc(100% * (1 - var(--stop-offset)));
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  padding-inline-end: calc(100% * var(--stop-offset) + var(--route-gap));
+}
+
+.experience-stop:nth-child(even) {
+  justify-content: start;
+  padding-inline: calc(100% * (1 - var(--stop-offset)) + var(--route-gap)) 0;
+}
+
+.experience-waypoint {
+  position: absolute;
+  top: 50%;
+  left: var(--waypoint-x);
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--flight-blue);
+  border-radius: 50%;
+  background: var(--flight-accent);
+  transform: translate(-50%, -50%);
+}
+
+.experience-entry {
+  position: relative;
+  z-index: 4;
+  width: min(100%, 575px);
+  color: var(--flight-ink);
+}
+
+.experience-period {
+  color: var(--flight-muted);
+  font: 650 clamp(11px, 1vw, 13px)/1.4 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.experience-entry h3 {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .24em;
+  margin-top: 11px;
+  font: 400 clamp(24px, 2.65vw, 38px)/1.08 var(--display);
+  letter-spacing: -.045em;
+}
+
+.experience-word { display: inline-block; overflow: clip; padding: .05em .07em .12em 0; margin-right: -.07em; }
+.experience-word > span { display: block; }
+.experience-place { margin-top: 8px; font-size: clamp(17px, 2vw, 22px); font-weight: 700; }
+.experience-detail {
+  max-width: 40ch;
+  margin-top: 8px;
+  color: var(--flight-muted);
+  font-size: clamp(15px, 1.45vw, 18px);
+  line-height: 1.45;
+  transform-origin: left center;
+}
+
+.experience-skills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px clamp(20px, 4vw, 46px);
+  min-height: 68px;
+  margin-top: 25px;
+  padding: 0;
+  list-style: none;
+}
+
+.experience-skills li {
+  --rest-tilt: -8deg;
+  --rest-y: -4px;
+}
+
+.experience-skills li:nth-child(2) { --rest-tilt: 6deg; --rest-y: 8px; }
+.experience-skills li:nth-child(3) { --rest-tilt: -4deg; --rest-y: -9px; }
+
+.experience-skill {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  color: var(--flight-ink);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateY(var(--rest-y)) rotate(var(--rest-tilt));
+}
+
+.experience-skills svg { width: clamp(26px, 3.5vw, 43px); height: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .experience-map[data-flight-motion] .experience-waypoint {
+    background: #fff4e6;
+    transition: background-color .22s ease, box-shadow .22s ease;
+  }
+
+  .experience-map[data-flight-motion] [data-flight-arrived] .experience-waypoint {
+    background: var(--flight-accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--flight-accent) 26%, transparent);
+  }
+
+  .experience-map[data-flight-motion] :is(.experience-period, .experience-place) {
+    --reveal: clamp(0, calc((var(--arrival, 0) - var(--copy-delay, 0)) * 3.6), 1);
+    opacity: var(--reveal);
+    transform: translateY(calc((1 - var(--reveal)) * 12px));
+  }
+
+  .experience-place { --copy-delay: .22; }
+
+  .experience-map[data-flight-motion] .experience-word > span {
+    --reveal: clamp(0, calc((var(--arrival, 0) - var(--word-index) * .055) * 1.6), 1);
+    --eased-reveal: calc(var(--reveal) * var(--reveal) * (3 - 2 * var(--reveal)));
+    transform: translateY(calc((1 - var(--eased-reveal)) * 115%));
+  }
+
+  .experience-map[data-flight-motion] .experience-detail {
+    --reveal: clamp(0, calc((var(--arrival, 0) - .27) * 2.8), 1);
+    --overshoot: max(0, calc(1 - abs(var(--reveal) - .78) * 5));
+    opacity: var(--reveal);
+    transform: translateY(calc((1 - var(--reveal)) * 9px)) scale(calc(.78 + var(--reveal) * .22 + var(--overshoot) * .07));
+  }
+
+  .experience-map[data-flight-motion] .experience-skills li {
+    --pop: clamp(0, calc((var(--arrival, 0) - .33 - var(--skill-index) * .08) * 2.8), 1);
+    --overshoot: max(0, calc(1 - abs(var(--pop) - .77) * 4.5));
+    opacity: clamp(0, calc(var(--pop) * 2), 1);
+    transform: translateY(calc((1 - var(--pop)) * 18px)) rotate(calc((1 - var(--pop)) * -14deg)) scale(calc(.25 + var(--pop) * .75 + var(--overshoot) * .3));
+  }
+
+  [data-flight-arrived] .experience-skill {
+    animation: experience-breathe 3.8s ease-in-out calc(.35s + var(--skill-index) * .21s) 2;
+  }
+
+  @keyframes experience-breathe {
+    50% { transform: translateY(calc(var(--rest-y) - 5px)) rotate(calc(var(--rest-tilt) + 3deg)); }
+  }
+}
+
+@media (max-width: 760px) {
+  .experience-map { --route-gap: 55px; }
+  .experience-trace {
+    mask: none;
+    clip-path: url(#experience-mobile-clip);
+  }
+  .experience-stops { grid-auto-rows: minmax(330px, 1fr); }
+  .experience-stop,
+  .experience-stop:nth-child(even) {
+    --waypoint-x: calc(100% - 23px);
+    justify-content: start;
+    padding-inline: 0 var(--route-gap);
+  }
+  .experience-map:not([data-flight-motion]) .experience-map-svg { visibility: hidden; }
+  .experience-map:not([data-flight-motion])::before {
+    content: "";
+    position: absolute;
+    inset: 0 22px 0 auto;
+    border-right: 2px dotted #a87653;
+  }
+  .experience-map:not([data-flight-motion]) .experience-plane { left: calc(100% - 16px); }
+  .experience-waypoint { width: 10px; height: 10px; }
+  .experience-entry h3 { font-size: clamp(20px, 5.5vw, 30px); }
+  .experience-skills { margin-top: 20px; }
+}
