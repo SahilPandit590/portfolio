@@ -112,14 +112,19 @@ export function createFallTrajectory({
     lightweightArtwork: mobile || coarsePointer,
     beats, floor: floorY, approach: beats[beats.length - 1],
     impact: { scroll: impactAt, x: floorX, y: floorY - impactAt, scale: landingScale, angle: 0 },
-    // Wide, gentle transition windows for smooth free-fall pose gliding.
+    // 11 smooth transition windows across all 12 poses (seated -> lift -> release -> float -> glide -> swoop -> bank -> roll -> flip -> tumble -> settle -> landing).
     cues: [
-      { start: 8, end: 185 },
-      { start: Math.max(210, aboutBeat * 0.36), end: Math.max(360, aboutBeat * 0.84) },
-      { start: mix(aboutBeat, workBeat, 0.68), end: mix(workBeat, experienceBeat, 0.28) },
-      { start: mix(routeStart, routeEnd, 0.16), end: mix(routeStart, routeEnd, 0.36) },
-      { start: mix(routeStart, routeEnd, 0.48), end: mix(routeStart, routeEnd, 0.72) },
-      { start: Math.max(routeEnd, approachAt - 120), end: impactAt - 12 },
+      { start: 6, end: Math.max(70, aboutBeat * 0.18) },
+      { start: Math.max(75, aboutBeat * 0.20), end: Math.max(175, aboutBeat * 0.44) },
+      { start: Math.max(185, aboutBeat * 0.48), end: Math.max(290, aboutBeat * 0.78) },
+      { start: Math.max(300, aboutBeat * 0.84), end: mix(aboutBeat, workBeat, 0.34) },
+      { start: mix(aboutBeat, workBeat, 0.42), end: mix(aboutBeat, workBeat, 0.78) },
+      { start: mix(aboutBeat, workBeat, 0.84), end: mix(workBeat, experienceBeat, 0.24) },
+      { start: mix(workBeat, experienceBeat, 0.34), end: mix(workBeat, experienceBeat, 0.78) },
+      { start: mix(routeStart, routeEnd, 0.08), end: mix(routeStart, routeEnd, 0.32) },
+      { start: mix(routeStart, routeEnd, 0.36), end: mix(routeStart, routeEnd, 0.56) },
+      { start: mix(routeStart, routeEnd, 0.62), end: mix(routeStart, routeEnd, 0.88) },
+      { start: Math.max(routeEnd, approachAt - 105), end: impactAt - 10 },
     ],
   };
 }

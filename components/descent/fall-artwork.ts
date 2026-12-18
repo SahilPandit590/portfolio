@@ -3,19 +3,37 @@ import { portrait } from "../../content/portfolio";
 export const canvasWidth = 520;
 export const canvasHeight = Math.round(canvasWidth * portrait.height / portrait.width);
 export const canvasPad = 46;
-const release = { name: "release", src: "/images/mascot-release.webp", head: 0.46 } as const;
-const spaceGlide = { name: "glide", src: "/images/mascot-glide.webp", head: 0.42 } as const;
+
 export const poses = [
   { name: "seated", src: "", head: 0.48 },
-  release,
-  spaceGlide,
+  { name: "lift", src: "/images/mascot-lift.webp", head: 0.48 },
+  { name: "release", src: "/images/mascot-release.webp", head: 0.46 },
+  { name: "float", src: "/images/mascot-float.webp", head: 0.56 },
+  { name: "glide", src: "/images/mascot-glide.webp", head: 0.42 },
+  { name: "swoop", src: "/images/mascot-swoop.webp", head: 0.39 },
   { name: "bank", src: "/images/mascot-bank.webp", head: 0.45 },
+  { name: "roll", src: "/images/mascot-roll.webp", head: 0.45 },
+  { name: "flip", src: "/images/mascot-flip.webp", head: 0.65 },
   { name: "tumble", src: "/images/mascot-tumble.webp", head: 0.62 },
-  spaceGlide,
+  { name: "settle", src: "/images/mascot-settle.webp", head: 0.55 },
   { name: "landing", src: "/images/mascot-landing.webp", head: 0.46 },
 ] as const;
+
 export const memoPoseSrc = "/images/mascot-memo.webp";
-export const expressionScale = { seated: 0, release: 0.05, glide: 0, bank: 0.07, tumble: 0.04, landing: 0 };
+export const expressionScale = {
+  seated: 0,
+  lift: 0.03,
+  release: 0.05,
+  float: 0.02,
+  glide: 0,
+  swoop: 0.03,
+  bank: 0.07,
+  roll: 0.08,
+  flip: 0.06,
+  tumble: 0.04,
+  settle: 0.02,
+  landing: 0,
+};
 type ArtPlacement = { image: HTMLImageElement; offsetY: number; headShift: number };
 export const baselineOffset = (index: number) => poses[index].name === "landing" ? 0.048 : 0;
 
