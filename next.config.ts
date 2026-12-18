@@ -12,6 +12,12 @@ const config: NextConfig = {
   redirects() {
     return [{ source: "/portfolio", destination: "/", permanent: true }];
   },
+  output: "export",
+  images: {
+    unoptimized: true,
+  },
 };
 
 export default config;
+
+
